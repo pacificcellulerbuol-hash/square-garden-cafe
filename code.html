@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacific Global Celluler - Toko Handphone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 0.5rem;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://placehold.co/50x50" alt="Logo Pacific Global Celluler" class="mr-2">
+                <h1 class="text-xl font-bold text-gray-800">Pacific Global Celluler</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="adminBtn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Admin Login</button>
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 hover:text-blue-600 transition">
+                        <span>Menu</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-content mt-2 py-1">
+                        <a href="#products" class="block px-4 py-2 hover:bg-gray-100">Produk</a>
+                        <a href="#contact" class="block px-4 py-2 hover:bg-gray-100">Kontak</a>
+                        <a href="#about" class="block px-4 py-2 hover:bg-gray-100">Tentang Kami</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-12 fade-in">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Selamat Datang di Pacific Global Celluler</h2>
+                <p class="text-lg mb-6">Toko handphone terpercaya di Kel. Kali, Kabupaten Buol dengan produk berkualitas dan harga kompetitif.</p>
+                <a href="https://wa.me/6282262515175" class="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center hover:bg-green-600 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.515 5.132 1.515 5.774 0 10.458-4.685 10.458-10.458 0-2.532-.923-4.912-2.6-6.765-1.68-1.834-3.916-2.868-6.285-2.868-5.773 0-10.458 4.685-10.458 10.458 0 1.902.52 3.703 1.432 5.289l1.263-5.963s3.885-3.452 7.149-1.031l-1.287 1.923c-.673-.428-1.824-.93-2.492-.359-.727.624-.238 2.129 1.689 3.112zm11.142-8.338c-.665 1.02-1.182 1.425-2.179 2.304-.842.751-.99 1.188-1.488 1.152-.599-.041-.975-.312-2.016-1.175-.761-.645-1.416-1.362-1.916-2.181-.726-1.177-1.254-2.557-1.396-3.949-.121-1.181.133-1.715 1.114-1.806.38-.035.842-.018 1.205.097.753.233 1.481.64 2.095 1.157.09.077.201.241.245.362.248.669.497 1.332.751 1.995.102.266.109.534.047.801-.05.212-.256.459-.504.486-.292.031-.62-.129-1.022-.352-.491-.275-1.25-.921-1.469-1.325-.275-.513.062-.849.706-.457.35.214 1.222.832 1.435 1.012.203.172.397.352.576.544.239.257.453.534.653.825.227.33.376.705.522 1.078.11.28.296.675.222 1.051-.08.402-.414.766-.843.814z"/>
+                    </svg>
+                    Hubungi Kami via WhatsApp
+                </a>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://placehold.co/600x400" alt="Display berbagai model handphone Vivo" class="rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-12 bg-white fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Produk Kami</h2>
+            
+            <div id="productContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product cards will be dynamically added here -->
+            </div>
+
+            <!-- Admin Add Product Button (hidden by default) -->
+            <div id="adminControls" class="mt-8 hidden">
+                <button id="addProductBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition flex items-center mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H5a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    Tambah Produk Baru
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Tambah Produk Baru</h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <form id="productForm" class="space-y-4">
+                <div>
+                    <label for="productName" class="block text-sm font-medium text-gray-700">Nama Produk</label>
+                    <input type="text" id="productName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label for="productPrice" class="block text-sm font-medium text-gray-700">Harga</label>
+                    <input type="number" id="productPrice" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label for="productSpec" class="block text-sm font-medium text-gray-700">Spesifikasi (RAM/Storage)</label>
+                    <input type="text" id="productSpec" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Contoh: 4/64GB" required>
+                </div>
+                <div>
+                    <label for="productImageUrl" class="block text-sm font-medium text-gray-700">URL Gambar Produk</label>
+                    <input type="text" id="productImageUrl" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="https://placehold.co/600x400" required>
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Simpan</button>
+                    <button type="button" id="cancelAddProduct" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 transition">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { name: "Vivo Y04s", spec: "4/64GB", price: 1399000, imageUrl: "https://placehold.co/600x400" },
+            { name: "Vivo Y19s Pro", spec: "4/64GB", price: 1599000, imageUrl: "https://placehold.co/600x400" },
+            { name: "Vivo Y29", spec: "6/128GB", price: 2399000, imageUrl: "https://placehold.co/600x400" },
+            { name: "Vivo Y400", spec: "8/128GB", price: 3199000, imageUrl: "https://placehold.co/600x400" },
+            { name: "Vivo V50 Lite", spec: "8/128GB", price: 3599000, imageUrl: "https://placehold.co/600x400" },
+            { name: "Vivo V50 Lite 5G", spec: "8/256GB", price: 4599000, imageUrl: "https://placehold.co/600x400" },
+        ];
+
+        const productContainer = document.getElementById('productContainer');
+
+        function displayProducts() {
+            productContainer.innerHTML = '';
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-lg shadow-md p-4';
+                productCard.innerHTML = `
+                    <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-32 object-cover rounded-md mb-4">
+                    <h3 class="text-lg font-semibold">${product.name}</h3>
+                    <p class="text-gray-600">${product.spec}</p>
+                    <p class="text-gray-800 font-bold">Rp ${product.price.toLocaleString()}</p>
+                `;
+                productContainer.appendChild(productCard);
+            });
+        }
+
+        document.getElementById('adminBtn').addEventListener('click', () => {
+            const password = prompt("Masukkan password admin:");
+            if (password === "admin123") {
+                document.getElementById('adminControls').classList.remove('hidden');
+                alert("Login berhasil!");
+            } else {
+                alert("Password salah!");
+            }
+        });
+
+        document.getElementById('addProductBtn').addEventListener('click', () => {
+            document.getElementById('addProductModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('addProductModal').classList.add('hidden');
+        });
+
+        document.getElementById('cancelAddProduct').addEventListener('click', () => {
+            document.getElementById('addProductModal').classList.add('hidden');
+        });
+
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('productName').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const spec = document.getElementById('productSpec').value;
+            const imageUrl = document.getElementById('productImageUrl').value;
+
+            products.push({ name, price, spec, imageUrl });
+            displayProducts();
+            document.getElementById('addProductModal').classList.add('hidden');
+            document.getElementById('productForm').reset();
+        });
+
+        // Initial display of products
+        displayProducts();
+    </script>
+</body>
+</html>
